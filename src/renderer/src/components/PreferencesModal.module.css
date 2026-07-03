@@ -1,0 +1,153 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--color-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-modal);
+  padding: 32px;
+  pointer-events: auto;
+}
+
+.modal {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px 28px;
+  width: 100%;
+  max-width: 480px;
+  background: var(--color-bg-panel);
+  border: 1px solid var(--color-border-mid);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-modal);
+  -webkit-app-region: no-drag;
+  animation: prefIn 0.16s ease;
+}
+
+@keyframes prefIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-text);
+}
+
+.closeBtn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+.closeBtn:hover {
+  background: var(--color-border);
+  color: var(--color-text);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.rowLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rowTitle {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text-strong);
+}
+
+.rowDescription {
+  font-size: 0.78rem;
+  color: var(--color-text-dim);
+}
+
+/* Segmented toggle — mirrors the TopBar mode-toggle (sunken track + accent cell). */
+.segmented {
+  flex-shrink: 0;
+  display: flex;
+  gap: 2px;
+  background: var(--color-bg-input);
+  border: 1px solid var(--color-border-mid);
+  border-radius: var(--radius-md);
+  padding: 2px;
+}
+
+.segment {
+  padding: var(--pad-toggle);
+  background: transparent;
+  color: var(--color-text-dim);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: background 0.12s, color 0.12s;
+}
+
+.segment:hover:not(.segmentActive) {
+  color: var(--color-text-strong);
+}
+
+.segmentActive {
+  background: var(--color-accent);
+  color: white;
+}
+
+.segmentActive:hover {
+  background: var(--color-accent-hover);
+  color: white;
+}
+
+/* Divider between preferences and the actions section. */
+.actionsDivider {
+  height: 1px;
+  background: var(--color-border);
+  margin: 4px -4px 0;
+}
+
+/* Full-width folder action — colors/hover come from the shared .btn--ghost
+   recipe; this layers the layout (block-spanning) only. */
+.folderBtn {
+  width: 100%;
+}

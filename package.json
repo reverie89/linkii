@@ -1,0 +1,53 @@
+{
+  "name": "linkii",
+  "version": "1.0.0",
+  "description": "Desktop application for checking websites for broken links",
+  "type": "module",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build --bundles nsis",
+    "tauri": "tauri",
+    "dev:web": "vite",
+    "build:web": "vite build",
+    "preview:web": "vite preview",
+    "test": "vitest run --passWithNoTests",
+    "test:watch": "vitest",
+    "lint": "tsc -p tsconfig.web.json --noEmit"
+  },
+  "keywords": [
+    "broken-links",
+    "dead-links",
+    "link-checker"
+  ],
+  "author": "Edward Teo <7458157+reverie89@users.noreply.github.com>",
+  "license": "GPL-3.0-only",
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "dependencies": {
+    "@tanstack/react-virtual": "^3.14.3",
+    "@tauri-apps/api": "^2.11.1",
+    "@tauri-apps/plugin-dialog": "^2.7.1",
+    "@tauri-apps/plugin-opener": "^2.5.4",
+    "lucide-react": "^1.21.0",
+    "react": "^19",
+    "react-dom": "^19",
+    "use-sync-external-store": "^1.6.0",
+    "zustand": "^5"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.11.3",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.0.0",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/node": "^26",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6",
+    "@vitest/coverage-v8": "^4.0.0",
+    "happy-dom": "^20.7.0",
+    "typescript": "^6.0.3",
+    "vite": "^8",
+    "vitest": "^4.0.0"
+  }
+}

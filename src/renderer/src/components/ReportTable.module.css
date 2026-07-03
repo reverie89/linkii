@@ -1,0 +1,380 @@
+.tableContainer {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background: var(--color-bg-input);
+}
+
+.empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-dim);
+  font-size: 0.9rem;
+}
+
+.filterBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  background: var(--color-bg-panel);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.searchInput {
+  flex: 1;
+  background: var(--color-bg-input);
+  border: 1px solid var(--color-border-mid);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-size: 0.82rem;
+  padding: var(--space-2) var(--space-3);
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.filterButtons {
+  display: flex;
+  gap: 4px;
+}
+
+.tableActions {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.tableActionBtn {
+  padding: 4px 10px;
+  background: var(--color-bg-input);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border-mid);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.tableActionBtn:hover:not(:disabled) {
+  background: var(--color-bg-inset);
+  color: var(--color-text-strong);
+}
+
+.tableActionBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.filterBtn {
+  padding: 4px 10px;
+  background: var(--color-border-mid);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.filterBtn:hover {
+  background: var(--color-border-strong);
+}
+
+.filterBtnActive {
+  background: var(--color-accent);
+  color: white;
+  border-color: var(--color-accent);
+}
+
+.header {
+  display: flex;
+  background: var(--color-bg-panel);
+  border-bottom: 1px solid var(--color-border);
+  padding: 0 12px;
+  flex-shrink: 0;
+  /* Sticky so it stays visible while scrolling the table body, and pinned
+     to the top inside the scroll container. z-index keeps it above rows. */
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.headerCell {
+  position: relative;
+  padding: 8px 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.headerCell:hover {
+  color: var(--color-text-muted);
+}
+
+.scrollContainer {
+  flex: 1;
+  overflow-y: auto;
+  /* Allow horizontal scrolling when the sum of column widths exceeds the
+     viewport. The sticky header scrolls along with the body horizontally. */
+  overflow-x: auto;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--color-bg-inset);
+  transition: background 0.1s;
+}
+
+.row:hover {
+  background: var(--color-bg-inset);
+}
+
+.rowBroken   { background: var(--color-broken-soft); }
+.rowWarning  { background: var(--color-warning-soft); }
+.rowOk       { background: transparent; }
+
+.groupRow {
+  background: var(--color-inset-soft);
+  border-bottom-color: var(--color-border);
+}
+
+.groupRow:hover {
+  background: var(--color-inset-strong);
+}
+
+.childRow {
+  border-bottom-color: var(--color-border-subtle);
+}
+
+.cell {
+  padding: 0 6px;
+  font-size: 0.82rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cellCheckbox   { text-align: center; }
+.cellSn         { color: var(--color-text-dim); text-align: right; }
+.cellCount      { color: var(--color-text-dim); text-align: right; }
+.cellUrl        { color: var(--color-text-strong); }
+.cellStatus     { }
+.statusContainer { display: flex; flex-direction: column; }
+.cellTime       { color: var(--color-text-dim); text-align: right; }
+.cellScreenshot { text-align: center; }
+.cellTimestamp  { color: var(--color-text-dim); text-align: right; font-family: var(--font-mono); }
+
+/* Single URL column: carries depth indentation, a type glyph (📄/🔗), and the
+   expand toggle for page nodes. Replaces the old Page + Link URL columns. */
+.pageUrlCell,
+.linkUrlCell {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.treeGlyph {
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  line-height: 1;
+  opacity: 0.85;
+}
+
+/* Column resize grip rendered at the right edge of each header cell. */
+.resizeHandle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 6px;
+  cursor: col-resize;
+  /* Invisible until hover/focus so the header looks clean by default. */
+  background: transparent;
+  /* Slightly wider invisible hit area, centered on the 6px grip. */
+  transform: translateX(50%);
+  z-index: 1;
+}
+
+.resizeHandle::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: var(--color-border-mid);
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+
+.headerCell:hover .resizeHandle::before,
+.resizeHandleActive::before {
+  opacity: 1;
+}
+
+.resizeHandle:hover::before,
+.resizeHandleActive::before {
+  background: var(--color-accent);
+}
+
+.badgeBroken, .badgeWarning, .badgeRedirect, .badgeOk {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.8rem;
+}
+.badgeBroken  { color: var(--color-broken); }
+.badgeWarning { color: var(--color-warning); }
+.badgeRedirect{ color: var(--color-accent-soft); }
+.badgeOk      { color: var(--color-ok); }
+.badgePending {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.pageCellContent,
+.linkCellContent {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.expandBtn {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--color-border-mid);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-input);
+  color: var(--color-text-muted);
+  font-size: 0.65rem;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.expandBtn:hover {
+  color: var(--color-text-bright);
+  border-color: var(--color-border-strong);
+  background: var(--color-bg-inset);
+}
+
+.groupLabel {
+  color: var(--color-text-bright);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  min-width: 0;
+}
+
+.groupStatusSummary {
+  display: flex;
+  gap: 8px;
+  font-size: 0.74rem;
+}
+
+.groupStatOk {
+  color: var(--color-ok);
+}
+
+.groupStatWarning {
+  color: var(--color-warning);
+}
+
+.groupStatBroken {
+  color: var(--color-broken);
+}
+
+.screenshotBtn {
+  background: var(--color-bg-inset);
+  border: 1px solid var(--color-border-mid);
+  color: var(--color-text-bright);
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  transition: background 0.1s, border-color 0.1s;
+}
+
+.screenshotBtn:hover {
+  background: var(--color-border-mid);
+  border-color: var(--color-border-strong);
+}
+
+.linkBtn {
+  background: none;
+  border: none;
+  color: var(--color-accent-soft);
+  cursor: pointer;
+  font-size: inherit;
+  padding: 0;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  display: block;
+  flex: 1;
+  min-width: 0;
+}
+
+.linkBtn:hover {
+  text-decoration: underline;
+}
+
+.tableCopyBtn {
+  color: var(--color-text-dim);
+}
+
+.tableCopyBtn:hover {
+  color: var(--color-text-bright);
+}
+
+/* Selected/checked row highlighting.
+   These use compound selectors (.row.<state>) so they have higher specificity
+   than .row:hover without needing !important — the row must keep its selected
+   tint when hovered. */
+.row.rowChecked {
+  background: var(--color-selected);
+}
+
+.groupRow.groupRowPartial {
+  background: var(--color-selected-soft);
+}
+
+.groupRow.groupRowChecked {
+  background: var(--color-selected);
+}
+
+.row.rowBroken.rowChecked {
+  background: var(--color-selected-strong);
+}
+
+.row.rowWarning.rowChecked {
+  background: var(--color-selected-strong);
+}

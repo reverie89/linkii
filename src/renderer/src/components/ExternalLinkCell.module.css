@@ -1,0 +1,22 @@
+.linkBtn {
+  background: none;
+  border: none;
+  color: var(--color-accent-soft);
+  cursor: pointer;
+  font-size: inherit;
+  padding: 0;
+  text-align: left;
+  /* Shrink to text width so the surrounding URL cell stays free for row-level
+     clicks (e.g. expand/collapse on page nodes). Only the visible URL text is
+     a click target — the rest of the cell falls through to the row handler. */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  display: inline-block;
+  min-width: 0;
+}
+
+.linkBtn:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,222 @@
+/* ── Design tokens ─────────────────────────────────────────────────────────
+   Single source of truth for colors, fonts, and shared UI recipes.
+   Every component CSS module should reference these via var(--…) rather than
+   hardcoding hex values, so the palette can be re-skinned in one place.
+   ─────────────────────────────────────────────────────────────────────────── */
+:root {
+  /* Surface / panel backgrounds (dark) */
+  --color-bg-app: #111827;        /* app + scroll/table background */
+  --color-bg-panel: #1e1e2e;      /* top bar, filter bar, header, footer, notice modal */
+  --color-bg-panel-raised: #252536; /* modal header */
+  --color-bg-inset: #1f2937;      /* hover/secondary surface */
+  --color-bg-input: #111827;      /* inputs, list items */
+
+  /* Borders */
+  --color-border: #2e2e45;        /* primary panel border */
+  --color-border-mid: #374151;    /* inputs, buttons, secondary borders */
+  --color-border-strong: #4b5563; /* hover/active secondary borders */
+
+  /* Text */
+  --color-text: #e5e7eb;          /* primary text */
+  --color-text-muted: #9ca3af;    /* secondary text */
+  --color-text-dim: #6b7280;      /* tertiary / disabled text */
+
+  /* Accent */
+  --color-accent: #3b82f6;        /* primary action / focus */
+  --color-accent-hover: #2563eb;
+  --color-accent-soft: #60a5fa;   /* links, redirect badges */
+
+  /* Status colors */
+  --color-ok: #34d399;
+  --color-warning: #fbbf24;
+  --color-broken: #f87171;
+  --color-cancel: #dc2626;
+  --color-cancel-hover: #b91c1c;
+  --color-pause: #d97706;
+  --color-pause-hover: #b45309;
+  --color-export: #059669;
+  --color-export-hover: #047857;
+
+  /* Selected-row highlight (accent at varying alpha) */
+  --color-selected-strong: rgba(59, 130, 246, 0.28);
+  --color-selected: rgba(59, 130, 246, 0.24);
+  --color-selected-soft: rgba(59, 130, 246, 0.14);
+
+  /* Status tints (low-alpha washes for rows/badges) */
+  --color-broken-soft: rgba(248, 113, 113, 0.06);
+  --color-warning-soft: rgba(251, 191, 36, 0.06);
+  --color-inset-soft: rgba(148, 163, 184, 0.04);
+  --color-inset-strong: rgba(148, 163, 184, 0.11);
+
+  /* Secondary surfaces (panel variants used by the screenshot modal) */
+  --color-bg-deep: #0f0f1a;        /* darkest code/image background */
+  --color-bg-deeper: #0b0b14;      /* image wrapper backdrop */
+  --color-bg-secondary: #1f1f30;   /* inset header / meta value */
+  --color-overlay: rgba(0, 0, 0, 0.8); /* modal overlay scrim */
+  --color-cancel-tint: #2d1f1f;    /* destructive hover wash */
+  --color-border-subtle: #1e2030;  /* faint inner divider */
+  --color-accent-info: #93c5fd;    /* informational accent (panel headers) */
+  --color-text-bright: #d1d5db;    /* brighter-than-muted labels */
+  --color-text-strong: #c9d1e0;    /* title/label emphasis */
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* Spacing scale — the nearest-token answer to "what gap/padding here?"
+     so margins aren't eyeballed. Grows intentionally: pick the closest step
+     rather than an arbitrary 7px. */
+  --space-1: 4px;     /* tight gaps (icon↔label, cell padding) */
+  --space-2: 6px;     /* .btn vertical padding, small control gaps */
+  --space-3: 8px;     /* standard inline gaps */
+  --space-4: 12px;    /* panel padding, group spacing */
+  --space-6: 16px;    /* section spacing */
+  --space-modal: 32px;/* modal interior padding */
+
+  /* Control padding recipes — shared so toggle buttons stay uniform. */
+  --pad-toggle: 5px 14px; /* mode toggle + segmented control (compact, borderless) */
+
+  /* Shadows */
+  --shadow-overlay: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-modal: 0 25px 50px rgba(0, 0, 0, 0.6);
+
+  /* Stacking order */
+  --z-notice: 50;            /* reserved for future non-blocking notices */
+  --z-modal: 1000;           /* details modal */
+  --z-notice-modal: 1100;    /* blocking notice — above details modal */
+
+  /* Fonts */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Consolas', 'Monaco', monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-panel);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-mid);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-strong);
+}
+
+button {
+  font-family: inherit;
+}
+
+/* ── Shared button recipe ────────────────────────────────────────────────────
+   The `.btn` base class carries the common box model (padding, radius,
+   cursor, transition, font). Color variants come from modifier classes. Use
+   `class="btn btn--accent"` etc. instead of re-declaring the recipe per
+   component. Component CSS modules may layer a module class on top for
+   layout deviations (align-self, margins) only. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease, opacity 0.12s ease;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Accent (primary action, e.g. Check links). */
+.btn--accent {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: white;
+}
+.btn--accent:hover:not(:disabled) {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+/* Destructive (Cancel operation). */
+.btn--danger {
+  border-color: var(--color-cancel);
+  background: var(--color-cancel);
+  color: white;
+}
+.btn--danger:hover:not(:disabled) {
+  background: var(--color-cancel-hover);
+  border-color: var(--color-cancel-hover);
+}
+
+/* Warning / pause. */
+.btn--warning {
+  border-color: var(--color-pause);
+  background: var(--color-pause);
+  color: white;
+}
+.btn--warning:hover:not(:disabled) {
+  background: var(--color-pause-hover);
+  border-color: var(--color-pause-hover);
+}
+
+/* Success (export). */
+.btn--success {
+  border-color: var(--color-export);
+  background: var(--color-export);
+  color: white;
+}
+.btn--success:hover:not(:disabled) {
+  background: var(--color-export-hover);
+  border-color: var(--color-export-hover);
+}
+
+/* Neutral bordered (Add / Clear). */
+.btn--neutral {
+  border-color: var(--color-border-strong);
+  background: var(--color-border-mid);
+  color: var(--color-text);
+}
+.btn--neutral:hover:not(:disabled) {
+  background: var(--color-border-strong);
+}
+
+/* Ghost (transparent, shows border/bg on hover). */
+.btn--ghost {
+  border-color: var(--color-border-mid);
+  background: var(--color-bg-input);
+  color: var(--color-text-muted);
+}
+.btn--ghost:hover:not(:disabled) {
+  background: var(--color-bg-inset);
+  border-color: var(--color-border-strong);
+  color: var(--color-text-strong);
+}

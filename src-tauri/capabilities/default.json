@@ -1,0 +1,22 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Capabilities for the main window: core + dialog + opener plugins",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "core:event:default",
+    "core:event:allow-emit",
+    "core:event:allow-emit-to",
+    "core:event:allow-listen",
+    "core:window:default",
+    "core:window:allow-set-theme",
+    "core:webview:default",
+    "core:app:default",
+    "core:path:default",
+    "dialog:default",
+    "dialog:allow-save",
+    "opener:default",
+    "opener:allow-open-url"
+  ]
+}

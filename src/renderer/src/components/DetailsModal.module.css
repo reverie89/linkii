@@ -1,0 +1,378 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--color-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-modal);
+  padding: 32px;
+}
+
+.modal {
+  background: var(--color-bg-panel);
+  border: 1px solid var(--color-border-mid);
+  border-radius: var(--radius-lg);
+  /* Width scales with the viewport and keeps a fixed aspect ratio so the modal
+     grows/shrinks proportionally. Capped by the overlay (90vw / 90vh) so it
+     never spills the screen; the aspect-ratio + width resolve the actual size
+     while max-* enforce the bounds. */
+  width: 75vw;
+  aspect-ratio: 4 / 3;
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--shadow-modal);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg-panel-raised);
+}
+
+/* Wraps the broken-link StatusBadge (in the header and as a prefix to the
+   Broken Link cell). user-select: none keeps the badge text out of adjacent
+   URL selection so it isn't dragged along when copying the URL. */
+.statusBadge {
+  flex: 0 0 auto;
+  user-select: none;
+}
+
+/* The screenshot path sits between the badge and the actions. It takes the
+   leftover space but ellipsizes so a long path can't push the close button off
+   the header. */
+.screenshotPath {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.screenshotPathText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--color-text-dim);
+}
+
+.openFolderBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+  transition: background 0.1s ease, color 0.1s ease;
+}
+
+.openFolderBtn:hover {
+  background: var(--color-border-mid);
+  color: var(--color-text);
+}
+
+.openFolderBtn:focus-visible {
+  outline: 1px solid var(--color-accent-soft);
+  outline-offset: 1px;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  /* Push the close button to the right edge, leaving the badge on the left. */
+  margin-left: auto;
+}
+
+.closeBtn {
+  background: none;
+  border: none;
+  color: var(--color-text-dim);
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.closeBtn:hover {
+  background: var(--color-border-mid);
+  color: var(--color-text);
+}
+
+/* Top Panel: Target Element */
+.targetElementPanel {
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg-panel-raised);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* Allow this flex child to shrink below its content's intrinsic width so the
+     <pre> wraps inside the fixed-width modal instead of stretching it. */
+  min-width: 0;
+}
+
+.panelHeader {
+  padding: 8px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-accent-info);
+  background: var(--color-bg-secondary);
+  border-bottom: 1px solid var(--color-border);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.elementCode {
+  padding: 12px;
+  overflow: auto;
+  max-height: 250px;
+  background: var(--color-bg-deep);
+  min-width: 0;
+}
+
+.codeContent {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--color-text);
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.annotationWarning {
+  padding: 6px 16px;
+  background: var(--color-warning-soft);
+  border-bottom: 1px solid var(--color-warning);
+  color: var(--color-warning);
+  font-size: 0.78rem;
+}
+
+/* Center Panel: Screenshot */
+.imageWrapper {
+  overflow: auto;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100px;
+  /* Establish a positioning context for the absolutely-positioned zoom toolbar. */
+  position: relative;
+  background: var(--color-bg-deeper);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-dim);
+  font-size: 0.85rem;
+}
+
+/* Shown when screenshot capture failed (e.g. the page never loaded in time).
+   Stacks the failure message above the Retry button, centered in the wrapper. */
+.captureFailed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-broken);
+  font-size: 0.85rem;
+}
+
+/* Retry button — layers onto the shared .btn .btn--ghost recipe (global.css)
+   for its box model + hover; this class only narrows it for the inline
+   failure block. */
+.retryBtn {
+  composes: btn btn--ghost from global;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+}
+
+.screenshot {
+  display: block;
+  max-width: 100%;
+  max-height: 50vh;
+  box-shadow: var(--shadow-overlay);
+  border: 1px solid var(--color-border-mid);
+  background: white;
+  /* transform (inline) grows the image visually without changing the layout
+     box, so the 1x fit stays correct and the wrapper clips the overflow.
+     Short transition keeps wheel/button zoom smooth without lagging drags. */
+  transition: transform 0.08s ease-out;
+  /* Avoid the browser's native image drag ghost while drag-to-panning. */
+  user-select: none;
+}
+
+/* Suppress the transition while actively drag-panning so the image tracks the
+   cursor 1:1 instead of easing behind it. */
+.dragging {
+  transition: none;
+}
+
+/* Floating zoom controls — bottom-right of the screenshot area, above image. */
+.zoomToolbar {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background: var(--color-bg-panel-raised);
+  border: 1px solid var(--color-border-mid);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-overlay);
+  /* Clicks on the toolbar must not bubble to the overlay's close handler. */
+  z-index: 1;
+}
+
+.zoomBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.1s ease, color 0.1s ease;
+}
+
+.zoomBtn:hover:not(:disabled) {
+  background: var(--color-inset-strong);
+  color: var(--color-text);
+}
+
+.zoomBtn:focus-visible {
+  outline: 1px solid var(--color-accent-soft);
+  outline-offset: 1px;
+}
+
+.zoomBtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.zoomReadout {
+  /* Wide enough for "1000%" (max zoom) so the toolbar doesn't jitter as the
+     readout grows 3 → 4 → 5 chars ("100%" → "500%" → "1000%"). */
+  min-width: 48px;
+  text-align: center;
+  font-size: 0.7rem;
+  font-family: var(--font-mono);
+  color: var(--color-text-dim);
+  user-select: none;
+}
+
+/* Bottom Panel: Metadata */
+.metadataPanel {
+  background: var(--color-bg-panel-raised);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+}
+
+.metadataContent {
+  padding: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  font-size: 0.8rem;
+  overflow: auto;
+  max-height: 200px;
+}
+
+.metaRow {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  /* A grid item won't shrink below its content's intrinsic width unless told
+     to; without this a long URL forces the metadata grid column (and thus the
+     panel) to overflow. */
+  min-width: 0;
+}
+
+.metaLabel {
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.metaValue {
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  background: var(--color-bg-secondary);
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+}
+
+.metaValueWithCopy {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  /* Allow the flex row to shrink within its grid cell instead of forcing the
+     grid column (and the whole metadata panel) to grow to fit a long URL. */
+  min-width: 0;
+}
+
+.metaValueText {
+  flex: 1;
+  min-width: 0;
+  /* Confine a long URL to its own horizontal scrollbar rather than ellipsizing
+     (so the full value is reachable) or overflowing the metadata panel. */
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  scrollbar-width: thin;
+}
+
+.metaCopyBtn {
+  color: var(--color-text-muted);
+}
+
+.metaCopyBtn:hover {
+  color: var(--color-text);
+}
+
+/* Responsive adjustments */
+@media (max-width: 800px) {
+  .modal {
+    /* Widen to fill the viewport on small screens; aspect-ratio still sets the
+       height. max-width: 90vw caps it under the overlay padding. */
+    width: 90vw;
+  }
+
+  .metadataContent {
+    grid-template-columns: 1fr;
+  }
+
+  .elementCode {
+    max-height: 200px;
+  }
+}

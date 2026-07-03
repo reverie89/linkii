@@ -1,0 +1,21 @@
+.spin {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Honour the user's motion preference: freeze the spinner instead of spinning
+   endlessly when reduced motion is requested. The icon still reads as "loading"
+   via the adjacent text. */
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
+}

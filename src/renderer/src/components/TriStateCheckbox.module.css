@@ -1,0 +1,24 @@
+.checkboxInput {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--color-accent);
+}
+
+/* Indeterminate state styling (native indeterminate attr set via ref). */
+.checkboxInput:indeterminate {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.checkboxInput:indeterminate::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 2px;
+  background-color: white;
+  transform: translate(-50%, -50%);
+  border-radius: 1px;
+}
